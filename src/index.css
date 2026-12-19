@@ -1,0 +1,147 @@
+@import "tailwindcss";
+
+:root {
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+  color: #17211d;
+  background: #f7f8f6;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color: #f5f5f4;
+  background: #151816;
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-width: 320px;
+  min-height: 100%;
+  background: #f7f8f6;
+}
+
+html[data-theme="dark"] {
+  background: #151816;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background: #f7f8f6;
+  color: #17211d;
+  transition:
+    background-color 180ms ease,
+    color 180ms ease;
+}
+
+html[data-theme="dark"] body {
+  background: #151816;
+  color: #f5f5f4;
+}
+
+button,
+a,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+/* Dark theme overrides for common Tailwind utility classes. */
+html[data-theme="dark"] .bg-white {
+  background-color: #202522;
+}
+
+html[data-theme="dark"] .bg-stone-50 {
+  background-color: #151816;
+}
+
+html[data-theme="dark"] .bg-stone-100 {
+  background-color: #292f2b;
+}
+
+html[data-theme="dark"] .bg-emerald-50 {
+  background-color: #123b2d;
+}
+
+html[data-theme="dark"] .text-stone-950,
+html[data-theme="dark"] .text-stone-900,
+html[data-theme="dark"] .text-stone-800 {
+  color: #f5f5f4;
+}
+
+html[data-theme="dark"] .text-stone-700,
+html[data-theme="dark"] .text-stone-600 {
+  color: #d6d3d1;
+}
+
+html[data-theme="dark"] .text-stone-500 {
+  color: #a8a29e;
+}
+
+html[data-theme="dark"] .text-emerald-950,
+html[data-theme="dark"] .text-emerald-900,
+html[data-theme="dark"] .text-emerald-800 {
+  color: #a7f3d0;
+}
+
+html[data-theme="dark"] .border-stone-100,
+html[data-theme="dark"] .border-stone-200,
+html[data-theme="dark"] .border-stone-300 {
+  border-color: #3f4641;
+}
+
+html[data-theme="dark"] .divide-stone-100 > :not([hidden]) ~ :not([hidden]),
+html[data-theme="dark"] .divide-stone-200 > :not([hidden]) ~ :not([hidden]) {
+  border-color: #3f4641;
+}
+
+html[data-theme="dark"] input,
+html[data-theme="dark"] select,
+html[data-theme="dark"] textarea {
+  border-color: #4b554e;
+  background-color: #202522;
+  color: #f5f5f4;
+}
+
+html[data-theme="dark"] input::placeholder,
+html[data-theme="dark"] textarea::placeholder {
+  color: #a8a29e;
+}
+
+html[data-theme="dark"] input[readonly] {
+  background-color: #292f2b;
+}
+
+html[data-theme="dark"] .shadow-sm,
+html[data-theme="dark"] .shadow-md {
+  --tw-shadow-color: rgb(0 0 0 / 0.25);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
