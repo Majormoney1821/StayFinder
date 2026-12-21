@@ -1,4 +1,10 @@
 import { motion } from "framer-motion"
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome"
+import {
+  faCalendarDays,
+  faFileLines,
+  faHeart,
+} from "@fortawesome/free-solid-svg-icons"
 import PropertyCard from "../../components/property/PropertyCard"
 import { SummaryCard } from "./DashboardPages"
 
@@ -61,19 +67,19 @@ export default function SeekerDashboard({
           label="Saved homes"
           value={savedIds.length}
           note="Homes you want to revisit"
-          icon="♡"
+          icon={<FontAwesomeIcon icon={faHeart} aria-hidden="true" />}
         />
         <SummaryCard
           label="Viewing requests"
           value={viewingsCount}
           note="Your requested property viewings"
-          icon="▦"
+          icon={<FontAwesomeIcon icon={faCalendarDays} aria-hidden="true" />}
         />
         <SummaryCard
           label="Applications"
           value={applicationsCount}
           note="Rental applications in progress"
-          icon="▤"
+          icon={<FontAwesomeIcon icon={faFileLines} aria-hidden="true" />}
         />
       </section>
 

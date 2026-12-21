@@ -1,17 +1,18 @@
 import { useState } from "react"
 import { Link, useNavigate } from "react-router-dom"
 import { motion } from "framer-motion"
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome"
+import {
+  faBuilding,
+  faCheck,
+  faHouse,
+} from "@fortawesome/free-solid-svg-icons"
 import {
   createUserWithEmailAndPassword,
   signInWithEmailAndPassword,
   updateProfile,
 } from "firebase/auth"
-import {
-  doc,
-  getDoc,
-  serverTimestamp,
-  setDoc,
-} from "firebase/firestore"
+import { doc, getDoc, serverTimestamp, setDoc } from "firebase/firestore"
 import { auth, db } from "../../firebase/config"
 
 const accountTypes = [
@@ -19,13 +20,13 @@ const accountTypes = [
     value: "seeker",
     title: "Seeker",
     description: "I’m looking for a place to rent.",
-    icon: "⌂",
+    icon: faHouse,
   },
   {
     value: "agent",
     title: "Landlord / Agent",
     description: "I want to list or manage properties.",
-    icon: "▤",
+    icon: faBuilding,
   },
 ]
 
@@ -158,7 +159,7 @@ export default function DemoAuthPage({ mode }) {
         role: accountRole,
       }
 
-      // The current dashboard reads this session while it is being migrated.
+      // The dashboard reads this session while it is being migrated.
       localStorage.setItem("stayfinderSession", JSON.stringify(session))
       navigate("/dashboard", { replace: true })
     } catch (submitError) {
@@ -254,7 +255,9 @@ export default function DemoAuthPage({ mode }) {
                 value={password}
                 onChange={(event) => setPassword(event.target.value)}
                 className="mt-1 w-full rounded-xl border border-stone-300 bg-white px-4 py-3 text-stone-800 outline-none transition focus:border-emerald-700 focus:ring-2 focus:ring-emerald-100"
-                placeholder={isSignup ? "At least 6 characters" : "Enter your password"}
+                placeholder={
+                  isSignup ? "At least 6 characters" : "Enter your password"
+                }
                 minLength={6}
                 required
               />
@@ -283,8 +286,8 @@ export default function DemoAuthPage({ mode }) {
                         }`}
                       >
                         <span className="flex items-center justify-between">
-                          <span className="text-2xl" aria-hidden="true">
-                            {accountType.icon}
+                          <span className="text-xl" aria-hidden="true">
+                            <FontAwesomeIcon icon={accountType.icon} />
                           </span>
 
                           <span
@@ -295,7 +298,7 @@ export default function DemoAuthPage({ mode }) {
                             }`}
                             aria-hidden="true"
                           >
-                            {selected ? "✓" : ""}
+                            {selected && <FontAwesomeIcon icon={faCheck} />}
                           </span>
                         </span>
 

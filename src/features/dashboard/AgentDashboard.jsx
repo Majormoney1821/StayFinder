@@ -1,3 +1,10 @@
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome"
+import {
+  faBuilding,
+  faCalendarDays,
+  faFileLines,
+  faPlus,
+} from "@fortawesome/free-solid-svg-icons"
 import PropertyCard from "../../components/property/PropertyCard"
 import { SummaryCard } from "./DashboardPages"
 import { MyListingsPage } from "./ListingManagement"
@@ -24,7 +31,9 @@ export default function AgentDashboard({
           Landlord / agent dashboard
         </p>
 
-        <h1 className="mt-2 text-3xl font-black">Welcome back, {displayName}</h1>
+        <h1 className="mt-2 text-3xl font-black">
+          Welcome back, {displayName}
+        </h1>
 
         <p className="mt-2 text-emerald-100">
           Manage your properties and explore homes listed by other StayFinder
@@ -37,19 +46,19 @@ export default function AgentDashboard({
           label="My listings"
           value={myListings.length}
           note="Properties posted by your account"
-          icon="▧"
+          icon={<FontAwesomeIcon icon={faBuilding} aria-hidden="true" />}
         />
         <SummaryCard
           label="Viewing requests"
           value={viewingRequestsCount}
           note="Requests for your properties"
-          icon="▦"
+          icon={<FontAwesomeIcon icon={faCalendarDays} aria-hidden="true" />}
         />
         <SummaryCard
           label="Applications"
           value={applicationsCount}
           note="Applications waiting for your review"
-          icon="▤"
+          icon={<FontAwesomeIcon icon={faFileLines} aria-hidden="true" />}
         />
       </section>
 
@@ -57,9 +66,10 @@ export default function AgentDashboard({
         <button
           type="button"
           onClick={onAddProperty}
-          className="rounded-xl bg-emerald-800 px-5 py-3 font-bold text-white hover:bg-emerald-700"
+          className="inline-flex items-center gap-2 rounded-xl bg-emerald-800 px-5 py-3 font-bold text-white hover:bg-emerald-700"
         >
-          + Add a property
+          <FontAwesomeIcon icon={faPlus} aria-hidden="true" />
+          Add a property
         </button>
 
         <button

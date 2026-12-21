@@ -1,5 +1,7 @@
 import { useState } from "react"
 import { motion } from "framer-motion"
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome"
+import { faHeart } from "@fortawesome/free-solid-svg-icons"
 import { formatPrice } from "../../data/properties"
 
 export default function PropertyCard({
@@ -44,11 +46,11 @@ export default function PropertyCard({
             onClick={() => onSave?.(property.id)}
             aria-label={isSaved ? "Remove saved home" : "Save home"}
             aria-pressed={isSaved}
-            className={`absolute right-3 top-3 grid h-10 w-10 place-items-center rounded-full bg-white text-xl shadow transition hover:scale-110 ${
+            className={`absolute right-3 top-3 grid h-10 w-10 place-items-center rounded-full bg-white text-lg shadow transition hover:scale-110 ${
               isSaved ? "text-rose-600" : "text-stone-700 hover:text-rose-600"
             }`}
           >
-            {isSaved ? "♥" : "♡"}
+            <FontAwesomeIcon icon={faHeart} aria-hidden="true" />
           </button>
         )}
       </div>

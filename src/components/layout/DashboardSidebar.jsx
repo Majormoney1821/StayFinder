@@ -1,21 +1,36 @@
 import { useState } from "react"
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome"
+import {
+  faBars,
+  faBuilding,
+  faCalendarDays,
+  faEnvelope,
+  faFileLines,
+  faHeart,
+  faHouse,
+  faMagnifyingGlass,
+  faMoon,
+  faPlus,
+  faRightFromBracket,
+  faSun,
+} from "@fortawesome/free-solid-svg-icons"
 
 const seekerLinks = [
-  { label: "Home", icon: "⌂" },
-  { label: "Find a home", icon: "⌕" },
-  { label: "Saved homes", icon: "♡" },
-  { label: "My viewings", icon: "▦" },
-  { label: "My applications", icon: "▤" },
-  { label: "Messages", icon: "✉" },
+  { label: "Home", icon: faHouse },
+  { label: "Find a home", icon: faMagnifyingGlass },
+  { label: "Saved homes", icon: faHeart },
+  { label: "My viewings", icon: faCalendarDays },
+  { label: "My applications", icon: faFileLines },
+  { label: "Messages", icon: faEnvelope },
 ]
 
 const agentLinks = [
-  { label: "Home", icon: "⌂" },
-  { label: "My listings", icon: "▧" },
-  { label: "Add a property", icon: "+" },
-  { label: "Applications", icon: "▤" },
-  { label: "Viewing requests", icon: "▦" },
-  { label: "Messages", icon: "✉" },
+  { label: "Home", icon: faHouse },
+  { label: "My listings", icon: faBuilding },
+  { label: "Add a property", icon: faPlus },
+  { label: "Applications", icon: faFileLines },
+  { label: "Viewing requests", icon: faCalendarDays },
+  { label: "Messages", icon: faEnvelope },
 ]
 
 export default function DashboardSidebar({
@@ -78,8 +93,8 @@ export default function DashboardSidebar({
             : "text-stone-600 hover:bg-stone-50 hover:text-stone-900"
         } ${extraClasses}`}
       >
-        <span className="w-5 text-center text-lg" aria-hidden="true">
-          {isDark ? "☾" : "☼"}
+        <span className="w-5 text-center text-base" aria-hidden="true">
+          <FontAwesomeIcon icon={isDark ? faMoon : faSun} />
         </span>
 
         <span className="flex-1">
@@ -155,8 +170,8 @@ export default function DashboardSidebar({
             : "text-stone-600 hover:bg-red-50 hover:text-red-700"
         }`}
       >
-        <span className="w-5 text-center text-lg" aria-hidden="true">
-          ↪
+        <span className="w-5 text-center text-base" aria-hidden="true">
+          <FontAwesomeIcon icon={faRightFromBracket} />
         </span>
         Log out
       </button>
@@ -193,7 +208,10 @@ export default function DashboardSidebar({
             Menu
           </p>
 
-          <nav className="flex flex-col gap-1.5" aria-label="Dashboard navigation">
+          <nav
+            className="flex flex-col gap-1.5"
+            aria-label="Dashboard navigation"
+          >
             {links.map((link) => (
               <button
                 key={link.label}
@@ -208,8 +226,8 @@ export default function DashboardSidebar({
                       : "text-stone-600 hover:bg-emerald-50 hover:text-emerald-900"
                 }`}
               >
-                <span className="w-5 text-center text-lg" aria-hidden="true">
-                  {link.icon}
+                <span className="w-5 text-center" aria-hidden="true">
+                  <FontAwesomeIcon icon={link.icon} />
                 </span>
                 {link.label}
               </button>
@@ -251,8 +269,8 @@ export default function DashboardSidebar({
                   : "text-stone-600"
             }`}
           >
-            <span className="text-lg leading-none" aria-hidden="true">
-              {link.icon}
+            <span className="text-base leading-none" aria-hidden="true">
+              <FontAwesomeIcon icon={link.icon} />
             </span>
             <span className="max-w-full truncate">{link.label}</span>
           </button>
@@ -271,8 +289,8 @@ export default function DashboardSidebar({
                 : "text-stone-600"
           }`}
         >
-          <span className="text-lg leading-none" aria-hidden="true">
-            ☰
+          <span className="text-base leading-none" aria-hidden="true">
+            <FontAwesomeIcon icon={faBars} />
           </span>
           <span>More</span>
         </button>
@@ -296,7 +314,9 @@ export default function DashboardSidebar({
           >
             <div className="mx-auto mb-3 h-1 w-10 rounded-full bg-stone-300" />
 
-            <p className={`px-2 pb-1 text-xs font-bold uppercase tracking-widest ${mutedText}`}>
+            <p
+              className={`px-2 pb-1 text-xs font-bold uppercase tracking-widest ${mutedText}`}
+            >
               More pages
             </p>
 
@@ -320,8 +340,8 @@ export default function DashboardSidebar({
                         : "text-stone-700 hover:bg-stone-50"
                   }`}
                 >
-                  <span className="w-5 text-center text-lg" aria-hidden="true">
-                    {link.icon}
+                  <span className="w-5 text-center" aria-hidden="true">
+                    <FontAwesomeIcon icon={link.icon} />
                   </span>
                   {link.label}
                 </button>
