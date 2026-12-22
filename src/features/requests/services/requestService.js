@@ -1,5 +1,6 @@
 import {
   collection,
+  deleteDoc,
   doc,
   onSnapshot,
   query,
@@ -41,7 +42,9 @@ function ensureCollectionName(collectionName) {
 
 function ensureRequestParticipants(home, session) {
   if (!session?.uid) {
-    throw new Error("Your account is missing its Firebase user ID. Sign in again.")
+    throw new Error(
+      "Your account is missing its Firebase user ID. Sign in again.",
+    )
   }
 
   if (!home?.ownerId || !home?.ownerEmail) {
@@ -193,4 +196,14 @@ export async function updateRequestStatus(collectionName, requestId, status) {
     status,
     updatedAt: serverTimestamp(),
   })
+}
+
+export async function deleteRequest(collectionName, requestId) {
+  ensureCollectionName(collectionName)
+
+  if (!requestId) {
+    throw new Error("This request is missing its ID.")
+  }
+
+  await deleteDoc(doc(db, collectionName, String(requestId)))
 }

@@ -1,7 +1,5 @@
 import { useEffect, useMemo, useState } from "react"
-import {
-  properties,
-} from "../../data/properties"
+import { properties } from "../../data/properties"
 import {
   createListing as createFirestoreListing,
   deleteListing as deleteFirestoreListing,
@@ -11,6 +9,7 @@ import {
 import {
   createRentalApplication,
   createViewingRequest,
+  deleteRequest as deleteFirestoreRequest,
   subscribeToMyRequests,
   updateRequestStatus,
 } from "../requests/services/requestService"
@@ -69,6 +68,15 @@ function isOwnedBySession(home, session, userEmail) {
   )
 }
 
+function isRequestParticipant(request, session, userEmail) {
+  return (
+    (session?.uid &&
+      (request.seekerId === session.uid || request.ownerId === session.uid)) ||
+    sameEmail(request.seekerEmail, userEmail) ||
+    sameEmail(request.ownerEmail, userEmail)
+  )
+}
+
 export default function useDashboardController(session) {
   const userEmail = session?.email || ""
   const displayName =
@@ -99,12 +107,9 @@ export default function useDashboardController(session) {
       return undefined
     }
 
-    return subscribeToListings(
-      setFirestoreListings,
-      (error) => {
-        console.error("StayFinder could not load property listings:", error)
-      },
-    )
+    return subscribeToListings(setFirestoreListings, (error) => {
+      console.error("StayFinder could not load property listings:", error)
+    })
   }, [session?.uid])
 
   useEffect(() => {
@@ -154,12 +159,7 @@ export default function useDashboardController(session) {
   }, [session?.uid])
 
   const allHomes = useMemo(
-    () =>
-      mergeById(
-        firestoreListings,
-        legacyAgentListings,
-        sampleHomes,
-      ),
+    () => mergeById(firestoreListings, legacyAgentListings, sampleHomes),
     [firestoreListings, legacyAgentListings],
   )
 
@@ -442,6 +442,78 @@ export default function useDashboardController(session) {
     return true
   }
 
+  async function deleteRequest(collectionName, requestId) {
+    const isViewing = collectionName === "viewings"
+    const isApplication = collectionName === "applications"
+
+    if (!isViewing && !isApplication) {
+      window.alert("Unknown request type.")
+      return false
+    }
+
+    const firestoreRequests = isViewing
+      ? firestoreViewings
+      : firestoreApplications
+    const legacyRequests = isViewing ? legacyViewings : legacyApplications
+    const legacyKey = isViewing ? viewingRequestsKey : applicationsKey
+
+    const firestoreRequest = firestoreRequests.find(
+      (item) => String(item.id) === String(requestId),
+    )
+
+    if (firestoreRequest) {
+      if (!isRequestParticipant(firestoreRequest, session, userEmail)) {
+        window.alert("You can only delete requests you are involved in.")
+        return false
+      }
+
+      try {
+        await deleteFirestoreRequest(collectionName, requestId)
+        return true
+      } catch (error) {
+        console.error(`Could not delete the Firestore ${collectionName}:`, error)
+        window.alert(
+          `The request could not be deleted. ${error.message || "Please try again."}`,
+        )
+        return false
+      }
+    }
+
+    const legacyRequest = legacyRequests.find(
+      (item) => String(item.id) === String(requestId),
+    )
+
+    if (!legacyRequest) {
+      window.alert("This request could not be found.")
+      return false
+    }
+
+    if (!isRequestParticipant(legacyRequest, session, userEmail)) {
+      window.alert("You can only delete requests you are involved in.")
+      return false
+    }
+
+    if (isViewing) {
+      setLegacyViewings((current) => {
+        const next = current.filter(
+          (item) => String(item.id) !== String(requestId),
+        )
+        saveList(legacyKey, next)
+        return next
+      })
+    } else {
+      setLegacyApplications((current) => {
+        const next = current.filter(
+          (item) => String(item.id) !== String(requestId),
+        )
+        saveList(legacyKey, next)
+        return next
+      })
+    }
+
+    return true
+  }
+
   async function saveViewing(home, date) {
     if (!home?.ownerEmail || !home?.ownerId) {
       window.alert(
@@ -626,6 +698,8 @@ export default function useDashboardController(session) {
     submitApplication,
     updateApplicationStatus,
     updateViewingStatus,
+    deleteViewingRequest: (id) => deleteRequest("viewings", id),
+    deleteRentalApplication: (id) => deleteRequest("applications", id),
     openSeekerConversation,
     openAgentRequestConversation,
     sendConversationMessage,

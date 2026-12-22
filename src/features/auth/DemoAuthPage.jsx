@@ -5,6 +5,8 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome"
 import {
   faBuilding,
   faCheck,
+  faEye,
+  faEyeSlash,
   faHouse,
 } from "@fortawesome/free-solid-svg-icons"
 import {
@@ -66,6 +68,7 @@ export default function DemoAuthPage({ mode }) {
   const [name, setName] = useState("")
   const [email, setEmail] = useState("")
   const [password, setPassword] = useState("")
+  const [showPassword, setShowPassword] = useState(false)
   const [role, setRole] = useState("seeker")
   const [error, setError] = useState("")
   const [isSubmitting, setIsSubmitting] = useState(false)
@@ -249,18 +252,35 @@ export default function DemoAuthPage({ mode }) {
 
             <label className="block text-sm font-semibold text-stone-700">
               Password
-              <input
-                type="password"
-                autoComplete={isSignup ? "new-password" : "current-password"}
-                value={password}
-                onChange={(event) => setPassword(event.target.value)}
-                className="mt-1 w-full rounded-xl border border-stone-300 bg-white px-4 py-3 text-stone-800 outline-none transition focus:border-emerald-700 focus:ring-2 focus:ring-emerald-100"
-                placeholder={
-                  isSignup ? "At least 6 characters" : "Enter your password"
-                }
-                minLength={6}
-                required
-              />
+              <span className="relative mt-1 block">
+                <input
+                  type={showPassword ? "text" : "password"}
+                  autoComplete={isSignup ? "new-password" : "current-password"}
+                  value={password}
+                  onChange={(event) => setPassword(event.target.value)}
+                  className="w-full rounded-xl border border-stone-300 bg-white px-4 py-3 pr-12 text-stone-800 outline-none transition focus:border-emerald-700 focus:ring-2 focus:ring-emerald-100"
+                  placeholder={
+                    isSignup
+                      ? "At least 6 characters"
+                      : "Enter your password"
+                  }
+                  minLength={6}
+                  required
+                />
+
+                <button
+                  type="button"
+                  onClick={() => setShowPassword((visible) => !visible)}
+                  aria-label={showPassword ? "Hide password" : "Show password"}
+                  aria-pressed={showPassword}
+                  className="absolute inset-y-0 right-0 flex w-12 items-center justify-center rounded-r-xl text-stone-500 transition hover:text-emerald-800 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-emerald-600"
+                >
+                  <FontAwesomeIcon
+                    icon={showPassword ? faEyeSlash : faEye}
+                    aria-hidden="true"
+                  />
+                </button>
+              </span>
             </label>
 
             {isSignup && (

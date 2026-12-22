@@ -385,10 +385,7 @@ function EditListingForm({ home, onCancel, onSave }) {
 
             <div className="mt-3 space-y-3">
               {images.map((image, index) => (
-                <div
-                  key={index}
-                  className="flex items-center gap-2"
-                >
+                <div key={index} className="flex items-center gap-2">
                   <label className="sr-only" htmlFor={`edit-image-${index}`}>
                     Photo URL {index + 1}
                   </label>
@@ -491,19 +488,50 @@ export function MyListingsPage({ homes = [], onView, onEdit, onDelete }) {
               key={home.id}
               className="overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm"
             >
-              <div className="flex gap-3 border-b border-stone-100 bg-stone-50 p-3">
+              <div className="flex items-center justify-end gap-2 border-b border-stone-100 bg-stone-50 px-3 py-2">
                 <button
                   type="button"
                   onClick={() => setEditingHome(home)}
-                  className="flex-1 rounded-xl border border-emerald-800 bg-white px-4 py-2.5 text-sm font-bold text-emerald-800 transition hover:bg-emerald-50"
+                  aria-label={`Edit ${home.title}`}
+                  className="inline-flex items-center gap-2 rounded-lg border border-emerald-800 bg-white px-3 py-2 text-sm font-semibold text-emerald-800 transition hover:bg-emerald-50 focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:ring-offset-1"
                 >
-                  Edit listing
+                  <svg
+                    aria-hidden="true"
+                    viewBox="0 0 20 20"
+                    fill="none"
+                    className="h-4 w-4"
+                  >
+                    <path
+                      d="M11.7 4.1 15.9 8.3M4 16l3.2-.7L15.7 6.8a1.8 1.8 0 0 0-2.5-2.5L4.7 12.8 4 16Z"
+                      stroke="currentColor"
+                      strokeWidth="1.7"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
+                  Edit
                 </button>
+
                 <button
                   type="button"
                   onClick={() => handleDelete(home)}
-                  className="flex-1 rounded-xl border border-red-200 bg-white px-4 py-2.5 text-sm font-bold text-red-700 transition hover:bg-red-50"
+                  aria-label={`Delete ${home.title}`}
+                  className="inline-flex items-center gap-2 rounded-lg border border-red-200 bg-white px-3 py-2 text-sm font-semibold text-red-700 transition hover:bg-red-50 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-1"
                 >
+                  <svg
+                    aria-hidden="true"
+                    viewBox="0 0 20 20"
+                    fill="none"
+                    className="h-4 w-4"
+                  >
+                    <path
+                      d="M4.5 6h11M8 6V4.5h4V6m2.5 0-.6 9.5h-7.8L5.5 6m3 3v3.5m3-3v3.5"
+                      stroke="currentColor"
+                      strokeWidth="1.6"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
                   Delete
                 </button>
               </div>

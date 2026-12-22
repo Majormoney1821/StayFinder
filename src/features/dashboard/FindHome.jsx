@@ -94,20 +94,14 @@ export default function FindHome({
   }
 
   return (
-    <div className="space-y-7">
-      <section className="rounded-3xl bg-emerald-950 p-7 text-white md:p-10">
-        <p className="text-sm font-bold uppercase tracking-widest text-emerald-200">
-          Discover your next place
+    <div className="space-y-5">
+      <section className="rounded-2xl bg-emerald-950 px-5 py-6 text-white md:px-7 md:py-7">
+        <h1 className="text-2xl font-black md:text-3xl">Find a home</h1>
+        <p className="mt-1 text-sm text-emerald-100">
+          Search homes and narrow down your options.
         </p>
 
-        <h1 className="mt-2 text-3xl font-black md:text-4xl">Find a home</h1>
-
-        <p className="mt-2 max-w-2xl text-emerald-100">
-          Search sample homes across Nigeria, compare your options, and save
-          places you like.
-        </p>
-
-        <label className="mt-6 block">
+        <label className="mt-4 block">
           <span className="sr-only">Search homes</span>
           <input
             type="search"
@@ -119,130 +113,127 @@ export default function FindHome({
         </label>
       </section>
 
-      <section>
-        <h2 className="mb-3 text-lg font-extrabold text-stone-900">
-          Quick filters
-        </h2>
+      <section className="rounded-2xl border border-stone-200 bg-white p-4 shadow-sm md:p-5">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <h2 className="text-lg font-extrabold text-stone-900">Filters</h2>
 
-        <div className="flex gap-2 overflow-x-auto pb-2">
-          {quickFilters.map((filter) => (
+          <div className="flex items-center gap-3">
+            <p className="text-sm font-semibold text-emerald-900">
+              {filteredHomes.length} {filteredHomes.length === 1 ? "home" : "homes"}
+            </p>
+
             <button
-              key={filter}
               type="button"
-              aria-pressed={quickFilter === filter}
-              onClick={() => setQuickFilter(filter)}
-              className={`shrink-0 rounded-full px-4 py-2 text-sm font-bold transition ${
-                quickFilter === filter
-                  ? "bg-emerald-800 text-white"
-                  : "bg-white text-stone-700 ring-1 ring-stone-200 hover:bg-emerald-50"
-              }`}
+              onClick={clearFilters}
+              className="text-sm font-semibold text-emerald-800 hover:underline"
             >
-              {filter}
+              Clear all
             </button>
-          ))}
+          </div>
         </div>
 
-        {quickFilter === "Near me" && (
-          <p className="mt-2 text-xs text-stone-500">
-            Demo filter: showing sample listings in Lagos. Device location is
-            not connected yet.
-          </p>
-        )}
-      </section>
+        <div className="mt-4">
+          <p className="mb-2 text-sm font-semibold text-stone-600">Quick filters</p>
 
-      <section>
-        <h2 className="mb-3 text-lg font-extrabold text-stone-900">
-          Property category
-        </h2>
+          <div className="flex gap-2 overflow-x-auto pb-2">
+            {quickFilters.map((filter) => (
+              <button
+                key={filter}
+                type="button"
+                aria-pressed={quickFilter === filter}
+                onClick={() => setQuickFilter(filter)}
+                className={`shrink-0 rounded-full px-3.5 py-2 text-sm font-semibold transition ${
+                  quickFilter === filter
+                    ? "bg-emerald-800 text-white"
+                    : "bg-stone-50 text-stone-700 ring-1 ring-stone-200 hover:bg-emerald-50"
+                }`}
+              >
+                {filter}
+              </button>
+            ))}
+          </div>
 
-        <div className="flex flex-wrap gap-2">
-          {categories.map((item) => (
-            <button
-              key={item}
-              type="button"
-              aria-pressed={category === item}
-              onClick={() => setCategory(item)}
-              className={`rounded-full px-4 py-2 text-sm font-bold transition ${
-                category === item
-                  ? "bg-emerald-800 text-white"
-                  : "bg-white text-stone-700 ring-1 ring-stone-200 hover:bg-emerald-50"
-              }`}
-            >
-              {item}
-            </button>
-          ))}
+          {quickFilter === "Near me" && (
+            <p className="mt-1 text-xs text-stone-500">
+              This demo filter shows sample listings in Lagos.
+            </p>
+          )}
         </div>
-      </section>
 
-      <section className="grid gap-4 rounded-2xl bg-white p-4 ring-1 ring-stone-200 sm:grid-cols-2 lg:grid-cols-4">
-        <label className="text-sm font-semibold text-stone-600">
-          Location
-          <input
-            type="search"
-            value={location}
-            onChange={(event) => setLocation(event.target.value)}
-            placeholder="e.g. Lekki, Lagos"
-            className="mt-2 w-full rounded-xl border border-stone-300 px-3 py-2 outline-none focus:border-emerald-700"
-          />
-        </label>
-
-        <label className="text-sm font-semibold text-stone-600">
-          Maximum yearly rent
-          <input
-            type="number"
-            min="0"
-            value={maxPrice}
-            onChange={(event) => setMaxPrice(event.target.value)}
-            placeholder="Any price in ₦"
-            className="mt-2 w-full rounded-xl border border-stone-300 px-3 py-2 outline-none focus:border-emerald-700"
-          />
-        </label>
-
-        <label className="text-sm font-semibold text-stone-600">
-          Minimum bedrooms
-          <select
-            value={bedrooms}
-            onChange={(event) => setBedrooms(event.target.value)}
-            className="mt-2 w-full rounded-xl border border-stone-300 px-3 py-2 outline-none focus:border-emerald-700"
-          >
-            <option value="">Any number</option>
-            <option value="1">1 or more</option>
-            <option value="2">2 or more</option>
-            <option value="3">3 or more</option>
-            <option value="4">4 or more</option>
-          </select>
-        </label>
-
-        <div className="flex items-end justify-between gap-2 pb-2">
-          <p className="text-sm font-semibold text-emerald-900">
-            {filteredHomes.length} homes found
+        <div className="mt-4">
+          <p className="mb-2 text-sm font-semibold text-stone-600">
+            Property type
           </p>
 
-          <button
-            type="button"
-            onClick={clearFilters}
-            className="text-sm font-semibold text-emerald-800 hover:underline"
-          >
-            Clear filters
-          </button>
+          <div className="flex flex-wrap gap-2">
+            {categories.map((item) => (
+              <button
+                key={item}
+                type="button"
+                aria-pressed={category === item}
+                onClick={() => setCategory(item)}
+                className={`rounded-full px-3.5 py-2 text-sm font-semibold transition ${
+                  category === item
+                    ? "bg-emerald-800 text-white"
+                    : "bg-stone-50 text-stone-700 ring-1 ring-stone-200 hover:bg-emerald-50"
+                }`}
+              >
+                {item}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div className="mt-4 grid gap-3 border-t border-stone-100 pt-4 sm:grid-cols-2 lg:grid-cols-3">
+          <label className="text-sm font-semibold text-stone-700">
+            Location
+            <input
+              type="search"
+              value={location}
+              onChange={(event) => setLocation(event.target.value)}
+              placeholder="e.g. Lekki, Lagos"
+              className="mt-1.5 w-full rounded-xl border border-stone-300 bg-white px-3 py-2.5 outline-none focus:border-emerald-700 focus:ring-2 focus:ring-emerald-100"
+            />
+          </label>
+
+          <label className="text-sm font-semibold text-stone-700">
+            Maximum rent (₦)
+            <input
+              type="number"
+              min="0"
+              value={maxPrice}
+              onChange={(event) => setMaxPrice(event.target.value)}
+              placeholder="Any price"
+              className="mt-1.5 w-full rounded-xl border border-stone-300 bg-white px-3 py-2.5 outline-none focus:border-emerald-700 focus:ring-2 focus:ring-emerald-100"
+            />
+          </label>
+
+          <label className="text-sm font-semibold text-stone-700">
+            Minimum bedrooms
+            <select
+              value={bedrooms}
+              onChange={(event) => setBedrooms(event.target.value)}
+              className="mt-1.5 w-full rounded-xl border border-stone-300 bg-white px-3 py-2.5 outline-none focus:border-emerald-700 focus:ring-2 focus:ring-emerald-100"
+            >
+              <option value="">Any number</option>
+              <option value="1">1 or more</option>
+              <option value="2">2 or more</option>
+              <option value="3">3 or more</option>
+              <option value="4">4 or more</option>
+            </select>
+          </label>
         </div>
       </section>
 
       <section>
         <div className="mb-4">
-          <p className="text-sm font-bold text-emerald-800">
-            {quickFilter === "All homes"
-              ? "AVAILABLE TO EXPLORE"
-              : quickFilter.toUpperCase()}
-          </p>
-
-          <h2 className="text-2xl font-black text-stone-900">
-            {quickFilter === "Near me" ? "Homes near Lagos" : "Homes for you"}
+          <h2 className="text-xl font-black text-stone-900">
+            {quickFilter === "Near me" ? "Homes near Lagos" : "Available homes"}
           </h2>
         </div>
 
         {filteredHomes.length > 0 ? (
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 2xl:grid-cols-3">
+          <div className="grid grid-cols-1 gap-5 md:grid-cols-2 2xl:grid-cols-3">
             {filteredHomes.map((home) => (
               <PropertyCard
                 key={home.id}
@@ -255,9 +246,9 @@ export default function FindHome({
             ))}
           </div>
         ) : (
-          <div className="rounded-2xl bg-white p-8 text-center">
+          <div className="rounded-2xl bg-white p-6 text-center">
             <p className="font-semibold text-stone-800">No homes found</p>
-            <p className="mt-1 text-stone-500">
+            <p className="mt-1 text-sm text-stone-500">
               Try changing your search or filters.
             </p>
 

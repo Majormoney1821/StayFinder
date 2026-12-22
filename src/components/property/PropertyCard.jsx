@@ -13,13 +13,41 @@ export default function PropertyCard({
 }) {
   const [imageError, setImageError] = useState(false)
 
+  function openProperty() {
+    onView?.(property)
+  }
+
+  function handleCardKeyDown(event) {
+    // Let the heart and View home controls handle their own keyboard input.
+    if (event.target !== event.currentTarget) return
+
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault()
+      openProperty()
+    }
+  }
+
+  function handleSave(event) {
+    event.stopPropagation()
+    onSave?.(property.id)
+  }
+
+  function handleViewButton(event) {
+    event.stopPropagation()
+    openProperty()
+  }
+
   return (
     <motion.article
       initial={{ opacity: 0, y: 14 }}
       animate={{ opacity: 1, y: 0 }}
-      whileHover={{ y: -5 }}
+      whileHover={{ y: -4 }}
       transition={{ duration: 0.22 }}
-      className="h-full overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm"
+      onClick={openProperty}
+      onKeyDown={handleCardKeyDown}
+      tabIndex={0}
+      aria-label={`Open details for ${property.title}`}
+      className="h-full cursor-pointer overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm outline-none transition focus-visible:ring-2 focus-visible:ring-emerald-700 focus-visible:ring-offset-2"
     >
       <div className="relative overflow-hidden">
         {imageError ? (
@@ -43,7 +71,7 @@ export default function PropertyCard({
         {role === "seeker" && (
           <button
             type="button"
-            onClick={() => onSave?.(property.id)}
+            onClick={handleSave}
             aria-label={isSaved ? "Remove saved home" : "Save home"}
             aria-pressed={isSaved}
             className={`absolute right-3 top-3 grid h-10 w-10 place-items-center rounded-full bg-white text-lg shadow transition hover:scale-110 ${
@@ -73,9 +101,10 @@ export default function PropertyCard({
         <div className="mt-auto flex items-center justify-between gap-2 border-t border-stone-100 pt-4 text-sm text-stone-600">
           <span>{property.bedrooms} bedrooms</span>
           <span>{property.bathrooms} bathrooms</span>
+
           <button
             type="button"
-            onClick={() => onView?.(property)}
+            onClick={handleViewButton}
             className="shrink-0 font-bold text-emerald-800 hover:text-emerald-600"
           >
             View home

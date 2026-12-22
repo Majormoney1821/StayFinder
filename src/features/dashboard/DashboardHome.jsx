@@ -100,7 +100,13 @@ function ProfilePage({ session, displayName, role }) {
   )
 }
 
-function RequestHistoryPage({ title, items, emptyMessage, getDetails }) {
+function RequestHistoryPage({
+  title,
+  items,
+  emptyMessage,
+  getDetails,
+  onDelete,
+}) {
   return (
     <section>
       <h1 className="text-3xl font-black text-stone-900">{title}</h1>
@@ -110,15 +116,36 @@ function RequestHistoryPage({ title, items, emptyMessage, getDetails }) {
           items.map((item) => (
             <article
               key={item.id}
-              className="rounded-2xl bg-white p-5 shadow-sm"
+              className="flex flex-wrap items-start justify-between gap-4 rounded-2xl bg-white p-5 shadow-sm"
             >
-              <h2 className="font-bold text-stone-900">
-                {item.propertyTitle}
-              </h2>
-              <p className="mt-1 text-sm text-stone-600">{getDetails(item)}</p>
-              <p className="mt-2 text-sm font-semibold text-emerald-800">
-                Status: {item.status}
-              </p>
+              <div>
+                <h2 className="font-bold text-stone-900">
+                  {item.propertyTitle}
+                </h2>
+                <p className="mt-1 text-sm text-stone-600">
+                  {getDetails(item)}
+                </p>
+                <p className="mt-2 text-sm font-semibold text-emerald-800">
+                  Status: {item.status}
+                </p>
+              </div>
+
+              <button
+                type="button"
+                onClick={() => {
+                  if (
+                    window.confirm(
+                      "Delete this request? This cannot be undone.",
+                    )
+                  ) {
+                    onDelete?.(item.id)
+                  }
+                }}
+                aria-label={`Delete request for ${item.propertyTitle}`}
+                className="rounded-lg px-3 py-2 text-sm font-semibold text-red-700 hover:bg-red-50"
+              >
+                Delete
+              </button>
             </article>
           ))
         ) : (
@@ -163,6 +190,8 @@ export default function DashboardHome() {
     submitApplication,
     updateApplicationStatus,
     updateViewingStatus,
+    deleteViewingRequest,
+    deleteRentalApplication,
     openSeekerConversation,
     openAgentRequestConversation,
     sendConversationMessage,
@@ -372,6 +401,7 @@ export default function DashboardHome() {
               requests={myApplicationRequests}
               onUpdateStatus={updateApplicationStatus}
               onMessage={handleAgentMessage}
+              onDelete={deleteRentalApplication}
             />
           ) : isAgent && activePage === "Viewing requests" ? (
             <AgentRequests
@@ -379,6 +409,7 @@ export default function DashboardHome() {
               requests={myViewingRequests}
               onUpdateStatus={updateViewingStatus}
               onMessage={handleAgentMessage}
+              onDelete={deleteViewingRequest}
             />
           ) : !isAgent && activePage === "Find a home" ? (
             <FindHome
@@ -410,6 +441,7 @@ export default function DashboardHome() {
               items={myViewings}
               emptyMessage="You haven’t requested a viewing yet."
               getDetails={(item) => `Preferred date: ${item.date}`}
+              onDelete={deleteViewingRequest}
             />
           ) : !isAgent && activePage === "My applications" ? (
             <RequestHistoryPage
@@ -417,6 +449,7 @@ export default function DashboardHome() {
               items={myApplications}
               emptyMessage="You haven’t applied to rent a home yet."
               getDetails={(item) => `Move-in date: ${item.moveInDate}`}
+              onDelete={deleteRentalApplication}
             />
           ) : !isAgent ? (
             <SeekerDashboard

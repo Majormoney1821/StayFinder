@@ -4,19 +4,17 @@ import { formatPrice } from "../../data/properties"
 
 export function SummaryCard({ label, value, note, icon }) {
   return (
-    <div className="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm">
-      <div className="flex items-start justify-between">
-        <div>
-          <p className="text-sm font-medium text-stone-500">{label}</p>
-          <p className="mt-2 text-3xl font-black text-stone-900">{value}</p>
+    <div className="rounded-xl border border-stone-200 bg-white px-4 py-3 shadow-sm">
+      <div className="flex items-center justify-between gap-3">
+        <div className="min-w-0">
+          <p className="truncate text-sm font-medium text-stone-500">{label}</p>
+          <p className="mt-1 text-2xl font-black text-stone-900">{value}</p>
         </div>
-
-        <span className="grid h-11 w-11 place-items-center rounded-xl bg-emerald-50 text-xl text-emerald-800">
+        <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-emerald-50 text-base text-emerald-800">
           {icon}
         </span>
       </div>
-
-      <p className="mt-3 text-xs text-stone-500">{note}</p>
+      <p className="mt-2 truncate text-xs text-stone-500">{note}</p>
     </div>
   )
 }
@@ -155,7 +153,6 @@ export function PropertyDetails({
             <p className="mb-3 text-sm font-semibold text-stone-600">
               Photos of this home ({galleryImages.length})
             </p>
-
             <div className="flex gap-3 overflow-x-auto pb-2">
               {galleryImages.map((image, index) => (
                 <button
@@ -190,7 +187,6 @@ export function PropertyDetails({
             <h1 className="mt-4 text-3xl font-black text-stone-900">
               {home.title}
             </h1>
-
             <p className="mt-2 text-stone-600">{location}</p>
 
             {home.address && (
@@ -219,7 +215,6 @@ export function PropertyDetails({
             <h2 className="mt-8 text-xl font-extrabold text-stone-900">
               About this home
             </h2>
-
             <p className="mt-2 leading-7 text-stone-600">
               {home.description ||
                 `Explore this ${home.type?.toLowerCase() || "property"} in ${location}. Contact the listing agent to learn more.`}
@@ -230,7 +225,6 @@ export function PropertyDetails({
                 <h2 className="mt-8 text-xl font-extrabold text-stone-900">
                   Amenities
                 </h2>
-
                 <div className="mt-3 flex flex-wrap gap-2">
                   {home.amenities.map((amenity) => (
                     <span
@@ -265,7 +259,6 @@ export function PropertyDetails({
                   / {home.period || "year"}
                 </span>
               </p>
-
               <p className="mt-1 text-sm text-stone-500">
                 Contact the lister to confirm availability.
               </p>
@@ -283,7 +276,6 @@ export function PropertyDetails({
                       className="mt-1 w-full rounded-xl border border-stone-300 bg-white px-3 py-2"
                     />
                   </label>
-
                   <button
                     type="submit"
                     className="w-full rounded-xl border border-emerald-800 px-4 py-3 font-bold text-emerald-800 hover:bg-emerald-50"
@@ -292,7 +284,10 @@ export function PropertyDetails({
                   </button>
                 </form>
 
-                <form onSubmit={submitApplication} className="space-y-3 border-t border-stone-200 pt-5">
+                <form
+                  onSubmit={submitApplication}
+                  className="space-y-3 border-t border-stone-200 pt-5"
+                >
                   <label className="block text-sm font-semibold text-stone-700">
                     Preferred move-in date
                     <input
@@ -302,7 +297,6 @@ export function PropertyDetails({
                       className="mt-1 w-full rounded-xl border border-stone-300 bg-white px-3 py-2"
                     />
                   </label>
-
                   <label className="block text-sm font-semibold text-stone-700">
                     Message with application
                     <textarea
@@ -315,7 +309,6 @@ export function PropertyDetails({
                       className="mt-1 w-full rounded-xl border border-stone-300 bg-white px-3 py-2"
                     />
                   </label>
-
                   <button
                     type="submit"
                     className="w-full rounded-xl bg-emerald-800 px-4 py-3 font-bold text-white hover:bg-emerald-700"
@@ -332,7 +325,6 @@ export function PropertyDetails({
                     <h2 className="font-bold text-stone-900">
                       Message the lister
                     </h2>
-
                     <label className="block text-sm font-semibold text-stone-700">
                       Your message
                       <textarea
@@ -346,7 +338,6 @@ export function PropertyDetails({
                         className="mt-1 w-full rounded-xl border border-stone-300 bg-white px-3 py-2"
                       />
                     </label>
-
                     <button
                       type="submit"
                       className="w-full rounded-xl border border-emerald-800 px-4 py-3 font-bold text-emerald-800 hover:bg-emerald-50"
@@ -383,7 +374,6 @@ export function SavedHomesPage({ homes, savedIds, onSave, onView }) {
   return (
     <section>
       <h1 className="text-3xl font-black text-stone-900">Saved homes</h1>
-
       <p className="mt-2 text-stone-600">
         Homes you save with the heart button appear here.
       </p>
@@ -406,11 +396,9 @@ export function SavedHomesPage({ homes, savedIds, onSave, onView }) {
           <p className="text-4xl text-emerald-700" aria-hidden="true">
             ♡
           </p>
-
           <h2 className="mt-3 text-xl font-bold text-stone-800">
             No saved homes yet
           </h2>
-
           <p className="mt-2 text-stone-500">
             Select the heart on a listing to save a home here.
           </p>
@@ -425,6 +413,7 @@ export function AgentRequests({
   requests = [],
   onUpdateStatus,
   onMessage,
+  onDelete,
 }) {
   const isApplication = kind === "application"
   const heading = isApplication ? "Applications" : "Viewing requests"
@@ -434,12 +423,9 @@ export function AgentRequests({
       <p className="text-sm font-bold uppercase tracking-widest text-emerald-800">
         Landlord / agent workspace
       </p>
-
       <h1 className="mt-2 text-3xl font-black text-stone-900">{heading}</h1>
-
       <p className="mt-2 text-stone-600">
-        Review requests for properties listed from your account and message
-        seekers about them.
+        Review requests and message seekers.
       </p>
 
       {requests.length > 0 ? (
@@ -454,13 +440,11 @@ export function AgentRequests({
                   <h2 className="text-lg font-bold text-stone-900">
                     {request.propertyTitle}
                   </h2>
-
                   <p className="mt-1 text-sm text-stone-600">
                     Seeker: {request.seekerName || "StayFinder seeker"}
                     {request.seekerEmail ? ` · ${request.seekerEmail}` : ""}
                   </p>
                 </div>
-
                 <span className="rounded-full bg-emerald-50 px-3 py-1 text-xs font-bold text-emerald-800">
                   {request.status || "Requested"}
                 </span>
@@ -471,7 +455,9 @@ export function AgentRequests({
                   <p>
                     Preferred move-in: {request.moveInDate || "Not provided"}
                   </p>
-                  {request.message && <p>Application message: {request.message}</p>}
+                  {request.message && (
+                    <p>Application message: {request.message}</p>
+                  )}
                 </div>
               ) : (
                 <p className="mt-4 text-sm text-stone-600">
@@ -503,7 +489,6 @@ export function AgentRequests({
                           Mark under review
                         </button>
                       )}
-
                       <button
                         type="button"
                         onClick={() =>
@@ -518,7 +503,6 @@ export function AgentRequests({
                           ? "Approve application"
                           : "Confirm viewing"}
                       </button>
-
                       <button
                         type="button"
                         onClick={() =>
@@ -530,6 +514,23 @@ export function AgentRequests({
                       </button>
                     </>
                   )}
+
+                <button
+                  type="button"
+                  onClick={() => {
+                    if (
+                      window.confirm(
+                        "Delete this request? This cannot be undone.",
+                      )
+                    ) {
+                      onDelete?.(request.id)
+                    }
+                  }}
+                  aria-label={`Delete request for ${request.propertyTitle}`}
+                  className="rounded-xl px-3 py-2 text-sm font-semibold text-red-700 hover:bg-red-50"
+                >
+                  Delete
+                </button>
               </div>
             </article>
           ))}
@@ -539,7 +540,6 @@ export function AgentRequests({
           <h2 className="text-xl font-bold text-stone-800">
             No {isApplication ? "applications" : "viewing requests"} yet
           </h2>
-
           <p className="mt-2 text-stone-500">
             Requests for your published listings will appear here.
           </p>
