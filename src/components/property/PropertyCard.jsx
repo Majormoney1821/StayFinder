@@ -1,7 +1,14 @@
 import { useState } from "react"
 import { motion } from "framer-motion"
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome"
-import { faHeart } from "@fortawesome/free-solid-svg-icons"
+import {
+  faLocationDot,
+  faBed,
+  faBath,
+  faHeart,
+  faArrowRight,
+  faBuilding,
+} from "@fortawesome/free-solid-svg-icons"
 import { formatPrice } from "../../data/properties"
 
 export default function PropertyCard({
@@ -11,103 +18,127 @@ export default function PropertyCard({
   isSaved = false,
   onView,
 }) {
-  const [imageError, setImageError] = useState(false)
+  const [failedImage, setFailedImage] = useState("")
 
-  function openProperty() {
-    onView?.(property)
-  }
-
-  function handleCardKeyDown(event) {
-    // Let the heart and View home controls handle their own keyboard input.
-    if (event.target !== event.currentTarget) return
-
-    if (event.key === "Enter" || event.key === " ") {
-      event.preventDefault()
-      openProperty()
-    }
-  }
-
-  function handleSave(event) {
-    event.stopPropagation()
-    onSave?.(property.id)
-  }
-
-  function handleViewButton(event) {
-    event.stopPropagation()
-    openProperty()
-  }
+  const image = property.image || property.images?.[0] || ""
+  const showImage = image && failedImage !== image
 
   return (
     <motion.article
-      initial={{ opacity: 0, y: 14 }}
+      initial={{ opacity: 0, y: 12 }}
       animate={{ opacity: 1, y: 0 }}
       whileHover={{ y: -4 }}
       transition={{ duration: 0.22 }}
-      onClick={openProperty}
-      onKeyDown={handleCardKeyDown}
-      tabIndex={0}
-      aria-label={`Open details for ${property.title}`}
-      className="h-full cursor-pointer overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm outline-none transition focus-visible:ring-2 focus-visible:ring-emerald-700 focus-visible:ring-offset-2"
-    >
+className="flex min-w-0 flex-col overflow-hidden rounded-2xl border border-stone-200 bg-white text-stone-900 shadow-sm transition-shadow hover:shadow-lg"    >
+      {/* Property photo */}
       <div className="relative overflow-hidden">
-        {imageError ? (
-          <div className="flex h-72 w-full items-center justify-center bg-emerald-50 text-sm font-semibold text-emerald-800">
-            Property photo unavailable
-          </div>
-        ) : (
-          <img
-            src={property.image}
-            alt={property.title}
-            onError={() => setImageError(true)}
-            loading="lazy"
-            className="h-72 w-full object-cover transition duration-500 hover:scale-105"
-          />
-        )}
+        <button
+          type="button"
+          onClick={() => onView?.(property)}
+          aria-label={`View ${property.title}`}
+          className="block w-full overflow-hidden text-left"
+        >
+          {showImage ? (
+            <img
+              key={image}
+              src={image}
+              alt={property.title}
+              loading="lazy"
+              onError={() => setFailedImage(image)}
+              className="h-52 w-full object-cover transition duration-500 hover:scale-105 sm:h-56"
+            />
+          ) : (
+            <div className="grid h-52 w-full place-items-center bg-emerald-50 text-emerald-700 sm:h-56">
+              <div className="text-center">
+                <FontAwesomeIcon
+                  icon={faBuilding}
+                  className="text-4xl"
+                />
+                <p className="mt-2 text-sm">
+                  Photo unavailable
+                </p>
+              </div>
+            </div>
+          )}
+        </button>
 
-        <span className="absolute left-3 top-3 rounded-full bg-white px-3 py-1 text-xs font-bold text-emerald-900 shadow">
-          {property.tag || "Available"}
+        {/* Property type */}
+        <span className="pointer-events-none absolute left-3 top-3 rounded-full bg-white px-3 py-1.5 text-xs font-bold text-emerald-900 shadow-sm">
+          {property.type || "Property"}
         </span>
 
-        {role === "seeker" && (
+        {/* Save home for seekers */}
+        {role === "seeker" && onSave && (
           <button
             type="button"
-            onClick={handleSave}
+            onClick={() => onSave(property.id)}
             aria-label={isSaved ? "Remove saved home" : "Save home"}
             aria-pressed={isSaved}
-            className={`absolute right-3 top-3 grid h-10 w-10 place-items-center rounded-full bg-white text-lg shadow transition hover:scale-110 ${
-              isSaved ? "text-rose-600" : "text-stone-700 hover:text-rose-600"
+            className={`absolute right-3 top-3 grid h-10 w-10 place-items-center rounded-full bg-white shadow-md transition hover:scale-110 ${
+              isSaved
+                ? "text-rose-600"
+                : "text-stone-500 hover:text-rose-600"
             }`}
           >
-            <FontAwesomeIcon icon={faHeart} aria-hidden="true" />
+            <FontAwesomeIcon icon={faHeart} />
           </button>
         )}
       </div>
 
-      <div className="flex min-h-44 flex-col p-5">
-        <p className="text-lg font-extrabold text-emerald-900">
+      {/* Property information */}
+      <div className="flex flex-1 flex-col p-5">
+        {/* Price */}
+        <p className="text-xl font-extrabold text-emerald-900">
           {formatPrice(property.price)}
           <span className="text-sm font-medium text-stone-500">
-            {" "}
-            / {property.period || "month"}
+            {" "} / {property.period || "year"}
           </span>
         </p>
 
-        <h2 className="mt-2 text-lg font-bold text-stone-800">
+        {/* Property name */}
+        <h3 className="mt-2 text-lg font-bold leading-snug text-stone-950">
           {property.title}
-        </h2>
+        </h3>
 
-        <p className="mt-1 text-sm text-stone-500">{property.location}</p>
+        {/* Location */}
+        <p className="mt-2 flex items-start gap-2 text-sm text-stone-600">
+          <FontAwesomeIcon
+            icon={faLocationDot}
+            className="mt-0.5 text-emerald-700"
+          />
+          <span>{property.location}</span>
+        </p>
 
-        <div className="mt-auto flex items-center justify-between gap-2 border-t border-stone-100 pt-4 text-sm text-stone-600">
-          <span>{property.bedrooms} bedrooms</span>
-          <span>{property.bathrooms} bathrooms</span>
+        {/* Bedrooms and bathrooms */}
+        <div className="mt-4 flex flex-wrap items-center gap-5 border-t border-stone-100 pt-4 text-sm text-stone-600">
+          <span className="inline-flex items-center gap-2">
+            <FontAwesomeIcon
+              icon={faBed}
+              className="text-stone-500"
+            />
+            {property.bedrooms}{" "}
+            {Number(property.bedrooms) === 1 ? "bed" : "beds"}
+          </span>
 
+          <span className="inline-flex items-center gap-2">
+            <FontAwesomeIcon
+              icon={faBath}
+              className="text-stone-500"
+            />
+            {property.bathrooms}{" "}
+            {Number(property.bathrooms) === 1 ? "bath" : "baths"}
+          </span>
+        </div>
+
+        {/* View home */}
+        <div className="mt-auto pt-5">
           <button
             type="button"
-            onClick={handleViewButton}
-            className="shrink-0 font-bold text-emerald-800 hover:text-emerald-600"
+            onClick={() => onView?.(property)}
+            className="inline-flex min-h-12 w-full items-center justify-center gap-3 rounded-xl bg-emerald-800 px-4 py-3 text-sm font-bold text-white transition hover:bg-emerald-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700"
           >
             View home
+            <FontAwesomeIcon icon={faArrowRight} />
           </button>
         </div>
       </div>
